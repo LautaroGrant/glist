@@ -71,10 +71,3 @@ class ListaEnlazada:
     def __str__(self):
         return str(self.len)
     
-lista1 = ListaEnlazada()
-lista1.append("hola")
-lista1.append("lol")
-print(lista1.prim, lista1.prim.prox)
-a = lista1.pop(0)
-print(a)
-print(lista1.trail())
