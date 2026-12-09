@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Self
 
 class _Nodo:
     def __init__(self, dato:Any=None, prox = None):
@@ -13,17 +13,17 @@ class glist:
         self.prim = None
         self.len = 0
 
-    def append(self, data:Any, index=None) -> None:
+    def append(self, data:Any, index=None) -> Self:
         nodo = _Nodo(data)
         
         if index == None:
             index = self.len
         
         if index > self.len:
-            raise ValueError("Error: Index specified is greater than the length of the linked-list")
+            raise IndexError("Error: Index specified is greater than the length of the linked-list")
 
         if index < 0:
-            raise ValueError("Error: Index specified cannot be negative.")
+            raise IndexError("Error: Index specified cannot be negative.")
         
         if index == 0:
             prox_temp = self.prim
@@ -33,7 +33,7 @@ class glist:
         if index > 0:
             elemento_iterado = self.prim
             proximo_iterado = self.prim.prox
-            for i in range(index - 1):
+            for _ in range(index - 1):
                 elemento_iterado = proximo_iterado
                 proximo_iterado = proximo_iterado.prox
             nodo.prox = proximo_iterado
@@ -62,12 +62,34 @@ class glist:
             elemento_iterado.prox = proximo_iterado.prox
             self.len -= 1
             return elemento_a_retornar
-        
+
+    def remove(self, value:Any, err_handling=False) -> bool:
+
+        if self.len == 0:
+            if err_handling:
+                raise ValueError(f"There is not '{value}' element in linked-list to remove.")
+            else:
+                return False
+
+        elemento_iterable = self.prim
+        elemento_siguiente = self.prim.prox
+
+        if elemento_iterable != None:
+            if value == elemento_iterable.dato:
+                self.prim = self.prim.prox
+                self.len -= 1
+                return True
+
+        for _ in range(self.len - 1):
+            if elemento_siguiente.dato == value:
+                elemento_iterable.prox = elemento_siguiente.prox
+                self.len -= 1
+                return True
     
     def trail(self) -> list:
         lista_a_devolver = []
         nodo_iterable = self.prim
-        for i in range(self.len):
+        for _ in range(self.len):
             lista_a_devolver.append(nodo_iterable.dato)
             nodo_iterable = nodo_iterable.prox
         return lista_a_devolver
